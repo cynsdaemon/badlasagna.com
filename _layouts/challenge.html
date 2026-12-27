@@ -1,0 +1,97 @@
+---
+layout: default
+---
+
+<article class="challenge-page">
+  <header class="challenge-header">
+    <p class="home-eyebrow">{{ page.challenge_type | default: "Comic challenge" | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.status %}
+      <span class="challenge-status">{{ page.status | escape }}</span>
+    {% endif %}
+    <div class="challenge-meta">
+      {% if page.start_date %}
+        <span>Starts <time datetime="{{ page.start_date | date_to_xmlschema }}">{{ page.start_date | date: "%B %-d, %Y" }}</time></span>
+      {% endif %}
+      {% if page.end_date %}
+        <span>Ends <time datetime="{{ page.end_date | date_to_xmlschema }}">{{ page.end_date | date: "%B %-d, %Y" }}</time></span>
+      {% endif %}
+      {% if page.cadence %}
+        <span>{{ page.cadence | escape }}</span>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.summary %}
+    <p class="challenge-summary">{{ page.summary | escape }}</p>
+  {% endif %}
+
+  {% assign real_entries = page.entries | where_exp: "entry", "entry.published == true" %}
+  {% assign entry_count = real_entries | size %}
+  <section class="challenge-dashboard" aria-label="Challenge progress">
+    <p class="challenge-count"><strong>{{ entry_count }}</strong> <span>comics logged{% if page.goal_count %} of {{ page.goal_count }}{% endif %}</span></p>
+    {% if page.goal_count %}
+      <progress class="challenge-progress" value="{{ entry_count }}" max="{{ page.goal_count }}" aria-label="{{ entry_count }} of {{ page.goal_count }} comics published toward the challenge goal"></progress>
+    {% endif %}
+  </section>
+
+  {% if page.start_date %}
+    {% assign calendar_year = page.calendar_year %}
+    {% unless calendar_year %}{% assign calendar_year = page.start_date | date: "%Y" %}{% endunless %}
+    <section class="challenge-activity" aria-labelledby="challenge-calendar-heading">
+      <h2 class="challenge-log-title" id="challenge-calendar-heading">Publishing calendar</h2>
+      <p class="challenge-calendar-description">Each filled square marks a day a comic was published.</p>
+      <div class="challenge-calendar-scroll" tabindex="0" role="region" aria-label="Scrollable comic publishing calendar">
+        <div class="challenge-calendar" data-challenge-calendar data-year="{{ calendar_year }}" role="img" aria-label="{{ calendar_year }} comic publishing calendar">
+          <div class="challenge-calendar-months" aria-hidden="true"></div>
+          <div class="challenge-calendar-layout">
+            <div class="challenge-calendar-weekdays" aria-hidden="true">
+              <span>Mon</span><span>Wed</span><span>Fri</span>
+            </div>
+            <div class="challenge-calendar-grid" aria-hidden="true"></div>
+          </div>
+          <ul class="challenge-calendar-dates" hidden>
+            {% for entry in real_entries %}
+              {% if entry.date %}<li data-date="{{ entry.date | date: '%Y-%m-%d' }}"></li>{% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <ul class="challenge-calendar-legend" aria-label="Calendar legend">
+        <li><span class="challenge-calendar-swatch" aria-hidden="true"></span>No comic</li>
+        <li><span class="challenge-calendar-swatch is-published" aria-hidden="true"></span>Comic published</li>
+      </ul>
+      <noscript><p class="challenge-empty">The publication calendar needs JavaScript; the dated publication log below remains available.</p></noscript>
+    </section>
+  {% endif %}
+
+  <div class="challenge-notes">
+    {{ content }}
+  </div>
+
+  <section aria-labelledby="challenge-log-heading">
+    <h2 class="challenge-log-title" id="challenge-log-heading">Publication log</h2>
+    {% if page.entries.size > 0 %}
+      {% assign entries = page.entries | sort: "date" | reverse %}
+      <ol class="challenge-log">
+        {% for entry in entries %}
+          <li class="challenge-log-entry">
+            {% unless entry.published == true %}<span class="challenge-example-label">Example</span>{% endunless %}
+            {% if entry.date %}
+              <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
+            {% endif %}
+            {% if entry.url %}
+              <h3><a class="internal-link" href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+            {% else %}
+              <h3>{{ entry.title | escape }}</h3>
+            {% endif %}
+            {% if entry.note %}<p>{{ entry.note | escape }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="challenge-empty">The publication log is ready for its first entry.</p>
+    {% endif %}
+  </section>
+</article>
+<script src="{{ '/assets/js/challenge-heatmap.js' | relative_url }}" defer></script>

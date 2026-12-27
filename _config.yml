@@ -2,6 +2,9 @@ collections:
   comics:
     output: true
     permalink: /comic/:name/
+  challenges:
+    output: true
+    permalink: /challenges/:name/
 
 permalink: /blog/:title/
 
@@ -11,6 +14,11 @@ defaults:
       type: comics
     values:
       layout: comic
+  - scope:
+      path: ""
+      type: challenges
+    values:
+      layout: challenge
   - scope:
       path: ""
       type: posts
