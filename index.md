@@ -32,10 +32,11 @@ permalink: /
 				<time class="home-comic-date" datetime="{{ latest_comic.published_date | date_to_xmlschema }}">{{ latest_comic.published_date | date: "%b %-d, %Y" }}</time>
 			{% endif %}
 			{% if latest_comic.description %}
-				<p class="home-comic-description">{{ latest_comic.description | escape }}</p>
+				<p class="home-comic-description">{{ latest_comic.description | truncatewords: 22 | escape }}</p>
 			{% endif %}
 			<a class="btn btn-pink home-read-button" href="{{ latest_comic.url | relative_url }}">Read Full Comic <span aria-hidden="true">→</span></a>
 
+			{% if published_comics.size > 1 %}
 			<nav class="home-comic-nav" aria-label="Comic reading navigation">
 				{% if first_comic and first_comic.url != latest_comic.url %}
 					<a class="btn btn-yellow" href="{{ first_comic.url | relative_url }}">First</a>
@@ -47,6 +48,7 @@ permalink: /
 				{% endif %}
 				<a class="btn btn-purple" href="{{ latest_comic.url | relative_url }}" aria-current="page">Latest</a>
 			</nav>
+			{% endif %}
 		</div>
 	</div>
 </section>
@@ -67,7 +69,7 @@ permalink: /
 			<h3>Comic Archive</h3>
 			<p>Read from the beginning and browse every episode. <span aria-hidden="true">→</span></p>
 		</a>
-		<a class="home-card home-card-characters" href="{{ '/about/' | relative_url }}">
+		<a class="home-card home-card-characters" href="{{ '/about/#characters' | relative_url }}">
 			<span class="home-card-mark" aria-hidden="true">♧</span>
 			<h3>Meet the Characters</h3>
 			<p>Get to know Harriett, Kelsey, Echo, and Pam. <span aria-hidden="true">→</span></p>
@@ -99,5 +101,4 @@ permalink: /
 <section class="home-schedule" aria-labelledby="home-schedule-title">
 	<h2 id="home-schedule-title">On the menu</h2>
 	<p>New episodes are served fresh every Wednesday.</p>
-	<a class="btn btn-pink" href="https://ko-fi.com/badlasagna">Support the comic on Ko-fi</a>
 </section>
