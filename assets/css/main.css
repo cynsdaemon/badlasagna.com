@@ -1067,3 +1067,317 @@ button:focus,
   font-size: 0.9rem;
   margin-top: 2rem;
 }
+
+/* =========================================================
+   HOMEPAGE — COMIC FIRST
+   ========================================================= */
+.hero {
+  max-width: 1160px;
+  padding: 1rem 1.5rem;
+  text-align: left;
+}
+
+.site-header-inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  justify-content: space-between;
+}
+
+.site-brand {
+  align-items: center;
+  display: flex;
+  flex: 1 1 360px;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.site-brand-logo {
+  height: auto;
+  max-width: 220px;
+  width: 34%;
+}
+
+.site-tagline {
+  color: #e6e6e6;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-width: 290px;
+}
+
+.site-nav {
+  align-items: center;
+  display: flex;
+  flex: 1 1 500px;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  justify-content: flex-end;
+}
+
+.site-nav a {
+  border-radius: 999px;
+  color: #FFDB99;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.65rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background: rgba(179, 139, 255, 0.22);
+  color: #ffe55c;
+}
+
+.site-nav .site-support-link {
+  background: #ff6fae;
+  color: #0d1b3d;
+  font-weight: 700;
+}
+
+.home-latest {
+  margin: 0 auto 2.5rem;
+  max-width: 1060px;
+}
+
+.home-latest-heading { margin-bottom: 1rem; }
+
+.home-eyebrow {
+  color: #ffe55c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  margin: 0 0 0.45rem;
+  text-transform: uppercase;
+}
+
+.home-latest h1 {
+  color: #FFDB99;
+  font-family: "Coiny", system-ui;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.home-comic-feature {
+  align-items: start;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 219, 153, 0.35);
+  border-radius: 18px;
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  grid-template-columns: minmax(0, 1.55fr) minmax(220px, 0.75fr);
+  overflow: hidden;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.home-comic-art-link {
+  background: rgba(255, 255, 255, 0.04);
+  border: 3px solid #FFDB99;
+  border-radius: 12px;
+  display: block;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.home-comic-art {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.home-comic-details {
+  align-self: center;
+  min-width: 0;
+  padding: 0.5rem;
+}
+
+.home-comic-number {
+  color: #ffe55c;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.home-comic-date {
+  color: #b38bff;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.home-comic-description {
+  color: #e6e6e6;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-read-button {
+  margin: 0.35rem 0 1rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.home-comic-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.home-comic-nav .btn {
+  font-size: 0.95rem;
+  min-width: 0;
+  padding: 0.55rem 0.85rem;
+}
+
+.home-comic-nav .home-nav-unavailable {
+  border: 1px solid rgba(255, 219, 153, 0.25);
+  border-radius: 12px;
+  color: #e6e6e6;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  padding: 0.5rem 0.8rem;
+}
+
+.home-section-title {
+  color: #FFDB99;
+  font-family: "Coiny", system-ui;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  margin: 0 0 1rem;
+}
+
+.home-card-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-card {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  color: #0d1b3d;
+  display: block;
+  min-height: 150px;
+  padding: 1rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-card-archive { background: #FFDB99; }
+.home-card-characters { background: #ff6fae; }
+.home-card-blog { background: #b38bff; }
+.home-card-resources { background: #ffe55c; }
+
+.home-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transform: translateY(-3px);
+}
+
+.home-card-mark {
+  color: #1F0F53;
+  display: block;
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.home-card h3 {
+  color: #0d1b3d;
+  font-family: "Coiny", system-ui;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+}
+
+.home-card p {
+  color: #0d1b3d;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.home-about {
+  align-items: center;
+  background: rgba(179, 139, 255, 0.12);
+  border: 1px solid rgba(179, 139, 255, 0.38);
+  border-radius: 18px;
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr);
+  margin-top: 2.5rem;
+  overflow: hidden;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.home-about h2,
+.home-schedule h2 {
+  color: #FFDB99;
+  font-family: "Coiny", system-ui;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  margin: 0 0 0.75rem;
+}
+
+.home-about-copy p { color: #e6e6e6; }
+
+.home-about-art {
+  background: #FFDB99;
+  border: 3px solid #FFDB99;
+  border-radius: 12px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.home-schedule {
+  align-items: center;
+  background: rgba(255, 219, 153, 0.08);
+  border-left: 4px solid #ffe55c;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.home-schedule h2 { font-size: 1.35rem; margin: 0; }
+.home-schedule p { color: #e6e6e6; margin: 0; }
+.home-schedule .btn { font-size: 1rem; min-width: 0; padding: 0.65rem 1rem; }
+
+@media (max-width: 900px) {
+  .site-header-inner { justify-content: center; }
+  .site-brand { justify-content: center; }
+  .site-nav { justify-content: center; }
+  .home-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .hero { padding: 1rem; }
+  .site-brand { flex-basis: 100%; }
+  .site-brand-logo { max-width: 175px; }
+  .site-nav { gap: 0.25rem; }
+  .home-comic-feature { grid-template-columns: minmax(0, 1fr); }
+  .home-comic-details { order: -1; padding: 0.25rem; }
+  .home-read-button { width: auto; }
+  .home-about { grid-template-columns: minmax(0, 1fr); }
+  .home-about-art { max-width: 520px; }
+}
+
+@media (max-width: 440px) {
+  .home-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-card { min-height: 0; }
+  .site-tagline { font-size: 0.85rem; }
+  .home-comic-nav { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card,
+  .home-read-button { transition: none; }
+}
