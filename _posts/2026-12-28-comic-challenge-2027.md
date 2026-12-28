@@ -1,7 +1,7 @@
 ---
 title: "I'm Publishing Comics for 30 Days: A Creative Challenge for 2027"
 image:
-thumb:
+thumb: /assets/images/site/default.svg
 description: "Let's start the New Year strong with a comic publishing challenage" 
 ---
 
