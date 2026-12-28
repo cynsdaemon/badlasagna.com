@@ -15,7 +15,7 @@ entries:
     title: "Sample comic with a link"
     url: "/comic/harriett-sweet-tooth/"
     note: "Example of linking a log entry to its comic page."
-    example: 
+    example:
     published: false
 ---
 

@@ -1425,6 +1425,16 @@ button:focus,
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
 }
 
+.challenge-list-section + .challenge-list-section { margin-top: 2rem; }
+
+.challenge-list-heading {
+  color: #FFDB99;
+  font-family: "Coiny", system-ui;
+  font-size: 1.65rem;
+  font-weight: 400;
+  margin: 0 0 0.9rem;
+}
+
 .challenge-list-item {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 219, 153, 0.3);
@@ -1432,7 +1442,7 @@ button:focus,
   padding: 1.25rem;
 }
 
-.challenge-list-item h2 {
+.challenge-list-item h3 {
   color: #FFDB99;
   font-family: "Coiny", system-ui;
   font-size: 1.45rem;
@@ -1441,7 +1451,7 @@ button:focus,
   margin: 0.3rem 0 0.6rem;
 }
 
-.challenge-list-item h2 a { text-decoration: none; }
+.challenge-list-item h3 a { text-decoration: none; }
 .challenge-list-item p { color: #e6e6e6; font-size: 1rem; }
 
 .challenge-status {

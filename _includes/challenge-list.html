@@ -1,0 +1,14 @@
+<div class="challenge-list">
+  {% for challenge in include.challenges %}
+    {% assign real_entries = challenge.entries | where_exp: "entry", "entry.published == true" %}
+    {% assign entry_count = real_entries | size %}
+    <article class="challenge-list-item">
+      {% if challenge.status %}<span class="challenge-status">{{ challenge.status | escape }}</span>{% endif %}
+      <h3><a class="internal-link" href="{{ challenge.url | relative_url }}">{{ challenge.title | escape }}</a></h3>
+      {% if challenge.summary %}<p>{{ challenge.summary | escape }}</p>{% endif %}
+      {% if challenge.start_date %}
+        <p>Started {{ challenge.start_date | date: "%b %-d, %Y" }} · {{ entry_count }} comics logged</p>
+      {% endif %}
+    </article>
+  {% endfor %}
+</div>

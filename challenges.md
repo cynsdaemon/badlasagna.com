@@ -12,21 +12,30 @@ permalink: /challenges/
   </header>
 
   {% assign challenges = site.challenges | sort: "start_date" | reverse %}
+  {% assign active_challenges = challenges | where: "status", "active" %}
+  {% assign completed_challenges = challenges | where: "status", "completed" %}
+  {% assign other_challenges = challenges | where_exp: "challenge", "challenge.status != 'active'" | where_exp: "challenge", "challenge.status != 'completed'" %}
   {% if challenges.size > 0 %}
-    <div class="challenge-list">
-      {% for challenge in challenges %}
-        {% assign real_entries = challenge.entries | where_exp: "entry", "entry.published == true" %}
-        {% assign entry_count = real_entries | size %}
-        <article class="challenge-list-item">
-          {% if challenge.status %}<span class="challenge-status">{{ challenge.status | escape }}</span>{% endif %}
-          <h2><a class="internal-link" href="{{ challenge.url | relative_url }}">{{ challenge.title | escape }}</a></h2>
-          {% if challenge.summary %}<p>{{ challenge.summary | escape }}</p>{% endif %}
-          {% if challenge.start_date %}
-            <p>Started {{ challenge.start_date | date: "%b %-d, %Y" }} · {{ entry_count }} comics logged</p>
-          {% endif %}
-        </article>
-      {% endfor %}
-    </div>
+    {% if active_challenges.size > 0 %}
+      <section class="challenge-list-section" aria-labelledby="active-challenges-heading">
+        <h2 class="challenge-list-heading" id="active-challenges-heading">Active Challenges</h2>
+        {% include challenge-list.html challenges=active_challenges %}
+      </section>
+    {% endif %}
+
+    {% if other_challenges.size > 0 %}
+      <section class="challenge-list-section" aria-labelledby="other-challenges-heading">
+        <h2 class="challenge-list-heading" id="other-challenges-heading">Other Challenges</h2>
+        {% include challenge-list.html challenges=other_challenges %}
+      </section>
+    {% endif %}
+
+    {% if completed_challenges.size > 0 %}
+      <section class="challenge-list-section" aria-labelledby="completed-challenges-heading">
+        <h2 class="challenge-list-heading" id="completed-challenges-heading">Completed Challenges</h2>
+        {% include challenge-list.html challenges=completed_challenges %}
+      </section>
+    {% endif %}
   {% else %}
     <p class="challenge-empty">No challenges are listed yet.</p>
   {% endif %}
