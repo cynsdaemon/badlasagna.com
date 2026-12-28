@@ -61,7 +61,7 @@ My goal is to spend 30 days showing up and getting more comfortable sharing my c
 
 I've created a challenge tracker where I'll document what I publish and look back on my progress throughout the month.
 
-You can follow along here: [2027 Comic Publishing Challenge](https://badlasagna.com/2027-comic-publishing)
+You can follow along here: [2027 Comic Publishing Challenge](https://badlasagna.com/challenges/2027-comic-publishing)
 
 Here's to 30 days of drawing, storytelling, experimenting, and actually finishing things.
 
