@@ -4,7 +4,7 @@ challenge_type: "Comic publishing"
 status: active
 start_date: 2027-01-01
 calendar_year: 2027
-summary: "A running log of content I published during the 2027 challenge."
+summary: "A running log of content I published during the 2027 Comic Publishing challenge."
 entries:
   - date: 2027-01-01
     title: "Sample comic entry"
@@ -19,4 +19,4 @@ entries:
     published: false
 ---
 
-This challenge begins January 1, 2027. Welcome to my 2027 Comic Publishing Challenge! For 30 days, I'm committing to publishing a comic or comic blog update every day. This tracker is where I'll document my progress, share what I'm creating, and practice showing up consistently for my art. Progress over perfection!
+This challenge begins January 1, 2027. Welcome to my 2027 Comic Publishing Challenge! I'm committing to publishing a comic or comic blog update every day for 30 days. This tracker is where I'll document my progress, share what I'm creating, and practice showing up consistently for my art. Progress over perfection!

@@ -40,7 +40,7 @@ layout: default
     {% unless calendar_year %}{% assign calendar_year = page.start_date | date: "%Y" %}{% endunless %}
     <section class="challenge-activity" aria-labelledby="challenge-calendar-heading">
       <h2 class="challenge-log-title" id="challenge-calendar-heading">Publishing calendar</h2>
-      <p class="challenge-calendar-description">Each filled square marks a day a comic was published.</p>
+      <p class="challenge-calendar-description">Each filled square marks a day a content was published.</p>
       <div class="challenge-calendar-scroll" tabindex="0" role="region" aria-label="Scrollable comic publishing calendar">
         <div class="challenge-calendar" data-challenge-calendar data-year="{{ calendar_year }}" role="img" aria-label="{{ calendar_year }} comic publishing calendar">
           <div class="challenge-calendar-months" aria-hidden="true"></div>
