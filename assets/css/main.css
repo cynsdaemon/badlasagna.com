@@ -680,6 +680,54 @@ a[href^="http"]
   margin-left: auto;
 }
 
+.blog-pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 2.5rem 0 1rem;
+}
+
+.blog-pagination-link,
+.blog-page-number {
+  align-items: center;
+  border: 1px solid rgba(255, 219, 153, 0.4);
+  border-radius: 4px;
+  color: #FFDB99;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.blog-pagination-link:hover,
+.blog-page-number:not(.is-current):hover {
+  background: #FFDB99;
+  color: #1F0F53;
+}
+
+.blog-pagination-pages {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.blog-page-number.is-current {
+  background: #FF5DB2;
+  border-color: #FF5DB2;
+  color: #1F0F53;
+  font-weight: 700;
+}
+
+.blog-pagination-link.is-disabled {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #888;
+  cursor: not-allowed;
+}
+
 .archive-item-inner {
   display: flex;
   align-items: center;

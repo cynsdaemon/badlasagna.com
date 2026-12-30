@@ -1,0 +1,61 @@
+---
+layout: default
+title: "Comic Blog"
+---
+
+<main class="page-wrapper">
+  <h1>Comic Blog</h1>
+  <div class="archive-list">
+    {% for post in paginator.posts %}
+      <a href="{{ post.url }}" class="archive-item archive-link">
+        <div class="archive-episode">
+          {% if post.thumb %}
+            <img src="{{ post.thumb }}" alt="{{ post.title }} thumbnail" class="archive-thumb">
+          {% elsif post.image %}
+            <img src="{{ post.image }}" alt="{{ post.title }} thumbnail" class="archive-thumb">
+          {% else %}
+            <div class="bl-monogram">
+              {{ post.title | slice: 0, 1 }}
+            </div>
+          {% endif %}
+          <div class="archive-meta">
+            <span class="archive-title">{{ post.title }}</span>
+            <span class="archive-date">{{ post.date | date: "%B %-d, %Y" }}</span>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if paginator.total_pages > 1 %}
+    <nav class="blog-pagination" aria-label="Blog pages">
+      {% if paginator.previous_page %}
+        <a class="blog-pagination-link" href="{{ paginator.previous_page_path | relative_url }}">Newer posts</a>
+      {% else %}
+        <span class="blog-pagination-link is-disabled" aria-disabled="true">Newer posts</span>
+      {% endif %}
+
+      <div class="blog-pagination-pages">
+        {% for page_number in (1..paginator.total_pages) %}
+          {% if page_number == 1 %}
+            {% assign page_path = '/blog/' %}
+          {% else %}
+            {% assign page_path = '/blog/page' | append: page_number | append: '/' %}
+          {% endif %}
+
+          {% if page_number == paginator.page %}
+            <span class="blog-page-number is-current" aria-current="page">{{ page_number }}</span>
+          {% else %}
+            <a class="blog-page-number" href="{{ page_path | relative_url }}">{{ page_number }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% if paginator.next_page %}
+        <a class="blog-pagination-link" href="{{ paginator.next_page_path | relative_url }}">Older posts</a>
+      {% else %}
+        <span class="blog-pagination-link is-disabled" aria-disabled="true">Older posts</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+</main>
