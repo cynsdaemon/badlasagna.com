@@ -13,7 +13,7 @@ permalink: /archive/
   <p>Browse the comic episodes.</p>
 </header>
 
-<main class="archive-page">
+<main class="archive-page" data-comic-archive data-page-size="10">
   <div class="archive-list">
 
     {% assign pages = site.comics | sort: "comic_order" %}
@@ -40,4 +40,8 @@ permalink: /archive/
     {% endfor %}
 
   </div>
+
+  <nav class="archive-pagination" data-archive-pagination aria-label="Comic archive pages" hidden></nav>
 </main>
+
+<script src="{{ '/assets/js/archive-pagination.js' | relative_url }}" defer></script>
