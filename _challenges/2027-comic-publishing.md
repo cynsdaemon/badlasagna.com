@@ -19,4 +19,4 @@ entries:
     published: false
 ---
 
-This challenge begins January 1, 2027. Welcome to my 2027 Comic Publishing Challenge! I'm committing to publishing a comic or comic blog update every day for 30 days. This tracker is where I'll document my progress, share what I'm creating, and practice showing up consistently for my art. Progress over perfection!
+Welcome to my 2027 Comic Publishing Challenge! This challenge begins January 1, 2027. I'm committing to publishing a comic or comic blog update every day for 30 days. This tracker is where I'll document my progress, share what I'm creating, and practice showing up consistently for my art. Progress over perfection!
